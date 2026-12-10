@@ -419,7 +419,7 @@ contains
     !== output variables ==
     real(c_double), intent(out):: frict
     !== local variables ==
-    real(c_double) :: re, e2d, p2d
+    real(c_double) :: re, e2d, p2d, h2d
     real(c_double) :: a, b
     real(c_double) :: rebl, rebt
     real(c_double) :: cfbl, cfbt
@@ -435,14 +435,14 @@ contains
         b = (37530.d0/re)**16.d0
         frict = 8.d0*((8.d0/re)**(12.d0)+1.d0/(a+b)**1.5d0)**(1.d0/12.d0)
       case('bare-bundle') ! bare rod bundle
-        ! Cheng-Todreas correlation from Todreas & Kazimi (1990)
-        ! Fitted from data of Rehme (1973)
+        ! Cheng S.K. and Todreas N.E. (1986), data by Rehme (1973)
         p2d = inp(3) ! pitch-to-diameter ratio
 
       case('wire-bundle') ! wire-wrapped rod bundle
         ! Cheng-Todreas correlation from Todreas & Kazimi (1990)
-        ! Fitted from data of Rehme (1973)
-        p2d = inp(3)
+        ! Simplified form by Cheng S.K., data by Rehme (1973)
+        p2d = inp(3) ! pitch-to-diameter ratio
+        h2d = inp(4) ! helical-to-diameter ratio
 
       case default
         print*, 'no match for pipe geometry = ', geom
