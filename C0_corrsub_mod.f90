@@ -405,6 +405,51 @@ contains
     hf = hf_1
   end subroutine hfeos_h2o
 
+! ----------------------------------------------------------------------
+! frict_cal: a subroutine to calculate friction factor of pipe flow 
+! input  - pipe geometry, input array
+! output - friction factor
+! ----------------------------------------------------------------------
+  subroutine frict_cal(geom, inp, frict)
+    !======= Declarations =========
+    implicit none
+    !== input variables ==
+    character(len=20), intent(in) :: geom
+    real(c_double)   , intent(in) :: inp(:)
+    !== output variables ==
+    real(c_double), intent(out):: frict
+    !== local variables ==
+    real(c_double) :: re, e2d, p2d
+    real(c_double) :: a, b
+    real(c_double) :: rebl, rebt
+    real(c_double) :: cfbl, cfbt
+    real(c_double) :: ll(3), tt(3)
+    !======= Internals ============
+    re = inp(1)  ! reynolds number
+    e2d= inp(2)  ! relative roughness, eps/dh
+    re = max(re, 1.d0-2)  ! to avoid numerical error
+    select case (geom)
+      case('circular', 'annular')  ! round or annular pipe
+        ! Churchill correlation
+        a = (2.457d0*log(1.d0/(7.d0/re)**0.9d0 + 0.27d0*e2d))**16.d0
+        b = (37530.d0/re)**16.d0
+        frict = 8.d0*((8.d0/re)**(12.d0)+1.d0/(a+b)**1.5d0)**(1.d0/12.d0)
+      case('bare-bundle') ! bare rod bundle
+        ! Cheng-Todreas correlation from Todreas & Kazimi (1990)
+        ! Fitted from data of Rehme (1973)
+        p2d = inp(3) ! pitch-to-diameter ratio
+
+      case('wire-bundle') ! wire-wrapped rod bundle
+        ! Cheng-Todreas correlation from Todreas & Kazimi (1990)
+        ! Fitted from data of Rehme (1973)
+        p2d = inp(3)
+
+      case default
+        print*, 'no match for pipe geometry = ', geom
+        stop 'program stopped at frict_cal'
+    end select
+
+  end subroutine frict_cal
 
   
 end module corrsub_mod
