@@ -421,6 +421,7 @@ contains
     !== local variables ==
     real(c_double) :: re, e2d, p2d, h2d
     real(c_double) :: a, b
+    real(c_double) :: psi
     real(c_double) :: rebl, rebt
     real(c_double) :: cfbl, cfbt
     real(c_double) :: ll(3), tt(3)
