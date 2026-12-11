@@ -408,7 +408,7 @@ contains
 ! ----------------------------------------------------------------------
 ! fw_cal: a subroutine to calculate friction factor of pipe flow 
 ! input  - pipe geometry, input array
-! output - friction factor [-]
+! output - friction factor [-] (Darcy) 
 ! ----------------------------------------------------------------------
   subroutine fw_cal(geom, inp, fw)
     !======= Declarations =========
@@ -417,7 +417,7 @@ contains
     character(len=20), intent(in) :: geom
     real(c_double)   , intent(in) :: inp(:)
     !== output variables ==
-    real(c_double), intent(out):: fw
+    real(c_double), intent(out) :: fw
     !== local variables ==
     real(c_double) :: re, e2d, p2d, h2d
     real(c_double) :: a, b
@@ -499,14 +499,30 @@ contains
   end subroutine fw_cal
 
 ! ----------------------------------------------------------------------
-! htc_w: a subroutine to calculate heat transfer coefficient between
+! hw_cal: a subroutine to calculate heat transfer coefficient between
 ! fluid and solid wall 
 ! input  - flow field information
 ! output - heat transfer coefficient [W/m^2/K]
 ! ----------------------------------------------------------------------
-  subroutine htc_w()
-    
-  end subroutine
+  subroutine hw_cal(mat_f, inp, hw)
+    !======= Declarations =========
+    implicit none
+    !== input variables ==
+    character(len=20), intent(in) :: mat_f
+    real(c_double)   , intent(in) :: inp(:)
+    !== output variables ==
+    real(c_double)   , intent(out):: hw
+    !== local variables ==
+    real(c_double) :: re, pr, pe, tf, tw, kf, pf 
+    !======= Internals ============
+    select case (mat_f)
+      case('lbe')
+        stop ''
+      case('h2o')
+      case('n2g')
+      case default
+    end select
+  end subroutine hw_cal
 
 
 
