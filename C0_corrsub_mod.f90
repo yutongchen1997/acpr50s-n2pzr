@@ -499,8 +499,8 @@ contains
   end subroutine fw_cal
 
 ! ----------------------------------------------------------------------
-! hw_cal: a subroutine to calculate heat transfer coefficient between
-! fluid and solid wall 
+! hw_cal: a subroutine to calculate single-phase heat transfer 
+! coefficient between fluid and solid wall surface
 ! input  - flow field information
 ! output - heat transfer coefficient [W/m^2/K]
 ! ----------------------------------------------------------------------
@@ -513,27 +513,49 @@ contains
     !== output variables ==
     real(c_double)   , intent(out):: hw
     !== local variables ==
-    real(c_double) :: re, pr, pe, tf, tw, kf, pf 
+    real(c_double) :: re, pr, kf, dh
+    real(c_double) :: pe, nu
     !======= Internals ============
+    re = inp(1)
+    pr = inp(2)
+    kf = inp(3)
+    dh = inp(4)
     select case (mat_f)
-      case('lbe')
-        stop ''
-      case('h2o')
-      case('n2g')
+      case('lbe', 'na')
+        ! Lyon-Martinelli correlation (TRACE default)
+        pe = re*pr
+        nu = 4.8d0 + 0.025d0*pe**(0.8d0)
+        hw = kf*nu/dh
+      case('h2o', 'n2g')
+        ! D-B correlation (classical)
+        nu = 2.0 + 0.023d0*re**(0.8d0)*pr**(0.33d0)
+        hw = kf*nu/dh
       case default
+        print*, 'no match for fluid material = ', mat_f
+        stop 'program stopped at hw_cal'
     end select
   end subroutine hw_cal
 
-
-
 ! ----------------------------------------------------------------------
-! qw_boil: a subroutine to calculate wall boiling heat flux
+! qw_cal: a subroutine to calculate wall-to-fluid heat flux
 ! input  - flow field information
-! output - wall boiling heat flux [W/m^2]
+! output - wall heat flux [W/m^2], heat transfer mode
 ! ----------------------------------------------------------------------
-  subroutine qw_boil()
+  subroutine qw_cal(mat_f, inp, qw, htcmod)
+    !======= Declarations =========
+    implicit none 
+    !== input variables ==
+    character(len=20), intent(in) :: mat_f
+    real(c_double)   , intent(in) :: inp(:)
+    !== output variables ==
+    real(c_double), intent(out):: qw
+    integer(c_int), intent(out):: htcmod
+    !== local variables ==
 
-  end subroutine
+    !======= Internals ============
+
+
+  end subroutine qw_cal
 
   
 end module corrsub_mod

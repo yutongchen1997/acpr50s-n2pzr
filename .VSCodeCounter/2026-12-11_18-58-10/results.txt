@@ -1,0 +1,49 @@
+Date : 2026-12-11 18:58:10
+Directory : /home/yutong/Desktop/acpr50s-n2pzr
+Total : 24 files,  2640 codes, 1142 comments, 270 blanks, all 4052 lines
+
+Languages
++----------+------------+------------+------------+------------+------------+
+| language | files      | code       | comment    | blank      | total      |
++----------+------------+------------+------------+------------+------------+
+| Fortran  |         23 |      2,602 |      1,127 |        255 |      3,984 |
+| Makefile |          1 |         38 |         15 |         15 |         68 |
++----------+------------+------------+------------+------------+------------+
+
+Directories
++--------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                   | files      | code       | comment    | blank      | total      |
++--------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                      |         24 |      2,640 |      1,142 |        270 |      4,052 |
++--------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++--------------------------------------------------------+----------+------------+------------+------------+------------+
+| filename                                               | language | code       | comment    | blank      | total      |
++--------------------------------------------------------+----------+------------+------------+------------+------------+
+| /home/yutong/Desktop/acpr50s-n2pzr/A0_acprpzr_fmod.f90 | Fortran  |        252 |        126 |         23 |        401 |
+| /home/yutong/Desktop/acpr50s-n2pzr/A1_rescomp_mod.f90  | Fortran  |         74 |         47 |         25 |        146 |
+| /home/yutong/Desktop/acpr50s-n2pzr/A2_control_mod.f90  | Fortran  |        747 |        198 |         23 |        968 |
+| /home/yutong/Desktop/acpr50s-n2pzr/A2_mfldcpl_mod.f90  | Fortran  |         11 |         22 |         10 |         43 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B0_sysdomn_mod.f90  | Fortran  |        142 |         70 |         10 |        222 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B1_ctlsgnl_mod.f90  | Fortran  |         35 |         18 |          5 |         58 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B1_fludomn_mod.f90  | Fortran  |        368 |         75 |         18 |        461 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B1_slddomn_mod.f90  | Fortran  |          9 |          9 |          6 |         24 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B2_flubndc_mod.f90  | Fortran  |         45 |         30 |         11 |         86 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B2_flubrch_mod.f90  | Fortran  |         83 |         42 |          8 |        133 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B2_flujunc_mod.f90  | Fortran  |         29 |         24 |          6 |         59 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B2_flupipe_mod.f90  | Fortran  |         44 |         36 |         19 |         99 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B2_flupzrv_mod.f90  | Fortran  |        144 |         58 |         13 |        215 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B2_sldbndc_mod.f90  | Fortran  |          4 |          9 |          2 |         15 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B2_sldfrod_mod.f90  | Fortran  |         27 |         22 |          8 |         57 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B2_sldhstr_mod.f90  | Fortran  |          8 |          9 |          9 |         26 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B3_clad_mod.f90     | Fortran  |          8 |          9 |          8 |         25 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B3_fuel_mod.f90     | Fortran  |          8 |          9 |          9 |         26 |
+| /home/yutong/Desktop/acpr50s-n2pzr/B3_ggap_mod.f90     | Fortran  |          8 |          9 |          9 |         26 |
+| /home/yutong/Desktop/acpr50s-n2pzr/C0_corrsub_mod.f90  | Fortran  |        323 |        194 |         22 |        539 |
+| /home/yutong/Desktop/acpr50s-n2pzr/C1_interpo_mod.f90  | Fortran  |         70 |         33 |          4 |        107 |
+| /home/yutong/Desktop/acpr50s-n2pzr/C1_readdat_mod.f90  | Fortran  |         99 |         52 |          4 |        155 |
+| /home/yutong/Desktop/acpr50s-n2pzr/C2_globdat_mod.f90  | Fortran  |         64 |         26 |          3 |         93 |
+| /home/yutong/Desktop/acpr50s-n2pzr/Makefile            | Makefile |         38 |         15 |         15 |         68 |
+| Total                                                  |          |      2,640 |      1,142 |        270 |      4,052 |
++--------------------------------------------------------+----------+------------+------------+------------+------------+
