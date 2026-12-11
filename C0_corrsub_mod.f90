@@ -438,10 +438,36 @@ contains
       case('bare-bundle') ! bare rod bundle
         ! Cheng S.K. and Todreas N.E. (1986), data by Rehme (1973)
         p2d = inp(3) ! pitch-to-diameter ratio
+        rebl= 3.d+02*10.d0**(1.7d0*(p2d-1.d0))
+        rebt= 1.d+04*10.d0**(0.7d0*(p2d-1.d0))
+        psi = log(re/rebl)/log(rebt/rebl)
+        if(p2d>1.d0 .and. p2d<=1.1d0) then
+          ll = (/2.600d+01, 8.882d+02, -3.334d+03/)
+          tt = (/9.378d-02, 1.398d+00, -8.664d+00/)
+        else if(p2d<=1.5d0) then
+          ll = (/6.297d+01, 2.169d+02, -1.902d+02/)
+          tt = (/1.458d-01, 3.632d-02, -3.333d-02/)
+        else
+          print*, 'warning, p2d input out of range, please check'
+          stop 'program stopped at frict_cal, bare-bundle'
+        end if
+        cfbl = ll(0) + ll(1)*(p2d-1.d0) + ll(2)*(p2d-1.d0)**(2.d0)
+        cfbt = tt(0) + tt(1)*(p2d-1.d0) + tt(2)*(p2d-1.d0)**(2.d0)
+        if(psi<=0.d0) then
+          ! fully laminar flow
+          frict = cfbl/re
+        else if(psi<1.d0) then
+          ! transition flow
+          frict =  cfbl/rebl*(1.d0-psi)**(1.d0/3.d0)*(1.d0-psi**7.d0)
+          frict = frict + (cfbt/rebt**0.18)*psi**(1.d0/3.d0)
+        else
+          ! fully turbulent flow
+          frict = cfbt/re**0.18d0
+        end if 
 
       case('wire-bundle') ! wire-wrapped rod bundle
         ! Cheng-Todreas correlation from Todreas & Kazimi (1990)
-        ! Simplified form by Cheng S.K., data by Rehme (1973)
+        ! Simplified form by Cheng S.K.
         p2d = inp(3) ! pitch-to-diameter ratio
         h2d = inp(4) ! helical-to-diameter ratio
 
