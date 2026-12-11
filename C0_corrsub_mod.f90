@@ -438,9 +438,6 @@ contains
       case('bare-bundle') ! bare rod bundle
         ! Cheng S.K. and Todreas N.E. (1986), data by Rehme (1973)
         p2d = inp(3) ! pitch-to-diameter ratio
-        rebl= 3.d+02*10.d0**(1.7d0*(p2d-1.d0))
-        rebt= 1.d+04*10.d0**(0.7d0*(p2d-1.d0))
-        psi = log(re/rebl)/log(rebt/rebl)
         if(p2d>1.d0 .and. p2d<=1.1d0) then
           ll = (/2.600d+01, 8.882d+02, -3.334d+03/)
           tt = (/9.378d-02, 1.398d+00, -8.664d+00/)
@@ -451,6 +448,9 @@ contains
           print*, 'warning, p2d input out of range, please check'
           stop 'program stopped at frict_cal, bare-bundle'
         end if
+        rebl = 3.d+02*10.d0**(1.7d0*(p2d-1.d0))
+        rebt = 1.d+04*10.d0**(0.7d0*(p2d-1.d0))
+        psi  = log(re/rebl)/log(rebt/rebl)
         cfbl = ll(0) + ll(1)*(p2d-1.d0) + ll(2)*(p2d-1.d0)**(2.d0)
         cfbt = tt(0) + tt(1)*(p2d-1.d0) + tt(2)*(p2d-1.d0)**(2.d0)
         if(psi<=0.d0) then
@@ -458,19 +458,40 @@ contains
           frict = cfbl/re
         else if(psi<1.d0) then
           ! transition flow
-          frict =  cfbl/rebl*(1.d0-psi)**(1.d0/3.d0)*(1.d0-psi**7.d0)
+          frict = cfbl/rebl*(1.d0-psi)**(1.d0/3.d0) ! upgraded? *(1.d0-psi**7.d0)
           frict = frict + (cfbt/rebt**0.18)*psi**(1.d0/3.d0)
         else
           ! fully turbulent flow
           frict = cfbt/re**0.18d0
-        end if 
-
+        end if
       case('wire-bundle') ! wire-wrapped rod bundle
         ! Cheng-Todreas correlation from Todreas & Kazimi (1990)
         ! Simplified form by Cheng S.K.
         p2d = inp(3) ! pitch-to-diameter ratio
         h2d = inp(4) ! helical-to-diameter ratio
-
+        if((p2d>=1.025d0.and.p2d<=1.420d0).and.(h2d>=8.d0.and.h2d<=50.d0)) then
+          rebl = 3.d+02*10.d0**(1.7d0*(p2d-1.d0))
+          rebt = 1.d+04*10.d0**(0.7d0*(p2d-1.d0))
+          psi  = log(re/rebl)/log(rebt/rebl)
+          cfbl = -974.6d0+1612.d0*p2d-598.5*p2d**2.d0
+          cfbl = cfbl*h2d**(0.06d0-0.085*p2d)
+          cfbt = 0.8063d0-0.9022d0*log10(h2d)+0.3256*log10(h2d)*2.d0
+          cfbt = cfbt*p2d**(9.7d0)*h2d**(1.78d0-2.d0*p2d)
+          if(psi<=0.d0) then
+            ! fully laminar flow
+            frict = cfbl/re
+          else if(psi<1.d0) then
+            ! transition flow
+            frict = cfbl/re*(1.d0-psi)**(1.d0/3.d0) ! upgraded? *(1.d0-psi**7.d0)
+            frict = frict + (cfbt/re**0.18d0)*psi**(1.d0/3.d0)
+          else
+            ! fully turbulent flow
+            frict = cfbt/re**0.18d0
+          end if
+        else
+          print*, 'warning, p2d or h2d input out of range, please check'
+          stop 'program stopped at frict_cal, wire-bundle'
+        end if
       case default
         print*, 'no match for pipe geometry = ', geom
         stop 'program stopped at frict_cal'
