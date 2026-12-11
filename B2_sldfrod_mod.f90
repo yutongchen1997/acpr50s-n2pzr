@@ -8,7 +8,9 @@
 module sldfrod_mod
   !======= Inclusions =========
   use corrsub_mod
-
+  use fuel_mod
+  use ggap_mod
+  use clad_mod
   !======= Declarations =========
   implicit none
 
@@ -34,8 +36,22 @@ module sldfrod_mod
 
   end type sldfrod
 
-  
 contains
+  subroutine init_sldfrod(self)
+    !======= Declarations =========
+    implicit none
+    !=== I/0 variables ===
+    class(sldfrod), intent(inout) :: self
+
+  end subroutine init_sldfrod
+
+  subroutine calc_res_sldfrod(self)
+    !======= Declarations =========
+    implicit none
+    !=== I/0 variables ===
+    class(sldfrod), intent(inout) :: self
+    
+  end subroutine calc_res_sldfrod
 
 
 end module sldfrod_mod

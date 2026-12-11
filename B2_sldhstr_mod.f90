@@ -2,10 +2,10 @@
 ! Programmer(s): Yutong. Chen @ CGN::CNPRI::SRD::HX
 ! ------------------------------------------------------------------
 ! 
-! This module defines type :: heatstr (heat structure)
+! This module defines type :: sldhstr (heat structure)
 ! 
 ! ------------------------------------------------------------------
-module heatstr_mod
+module sldhstr_mod
   !======= Inclusions =========
   use corrsub_mod
 
@@ -13,14 +13,14 @@ module heatstr_mod
   !======= Declarations =========
   implicit none
 
-  type :: heatstr
+  type :: sldhstr
 
   contains
 
-  end type heatstr
+  end type sldhstr
 
   
 contains
 
 
-end module heatstr_mod
+end module sldhstr_mod

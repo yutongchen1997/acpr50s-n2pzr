@@ -7,7 +7,7 @@
 ! ------------------------------------------------------------------
 module slddomn_mod
   !======= Inclusions =========
-  use heatstr_mod
+  use sldhstr_mod
   use sldbndc_mod
   
   !======= Declarations =========

@@ -406,18 +406,18 @@ contains
   end subroutine hfeos_h2o
 
 ! ----------------------------------------------------------------------
-! frict_cal: a subroutine to calculate friction factor of pipe flow 
+! fw_cal: a subroutine to calculate friction factor of pipe flow 
 ! input  - pipe geometry, input array
-! output - friction factor
+! output - friction factor [-]
 ! ----------------------------------------------------------------------
-  subroutine frict_cal(geom, inp, frict)
+  subroutine fw_cal(geom, inp, fw)
     !======= Declarations =========
     implicit none
     !== input variables ==
     character(len=20), intent(in) :: geom
     real(c_double)   , intent(in) :: inp(:)
     !== output variables ==
-    real(c_double), intent(out):: frict
+    real(c_double), intent(out):: fw
     !== local variables ==
     real(c_double) :: re, e2d, p2d, h2d
     real(c_double) :: a, b
@@ -434,7 +434,7 @@ contains
         ! Churchill correlation
         a = (2.457d0*log(1.d0/(7.d0/re)**0.9d0 + 0.27d0*e2d))**16.d0
         b = (37530.d0/re)**16.d0
-        frict = 8.d0*((8.d0/re)**(12.d0)+1.d0/(a+b)**1.5d0)**(1.d0/12.d0)
+        fw = 8.d0*((8.d0/re)**(12.d0)+1.d0/(a+b)**1.5d0)**(1.d0/12.d0)
       case('bare-bundle') ! bare rod bundle
         ! Cheng S.K. and Todreas N.E. (1986), data by Rehme (1973)
         p2d = inp(3) ! pitch-to-diameter ratio
@@ -451,18 +451,18 @@ contains
         rebl = 3.d+02*10.d0**(1.7d0*(p2d-1.d0))
         rebt = 1.d+04*10.d0**(0.7d0*(p2d-1.d0))
         psi  = log(re/rebl)/log(rebt/rebl)
-        cfbl = ll(0) + ll(1)*(p2d-1.d0) + ll(2)*(p2d-1.d0)**(2.d0)
-        cfbt = tt(0) + tt(1)*(p2d-1.d0) + tt(2)*(p2d-1.d0)**(2.d0)
+        cfbl = ll(1) + ll(2)*(p2d-1.d0) + ll(3)*(p2d-1.d0)**(2.d0)
+        cfbt = tt(1) + tt(2)*(p2d-1.d0) + tt(3)*(p2d-1.d0)**(2.d0)
         if(psi<=0.d0) then
           ! fully laminar flow
-          frict = cfbl/re
+          fw = cfbl/re
         else if(psi<1.d0) then
           ! transition flow
-          frict = cfbl/rebl*(1.d0-psi)**(1.d0/3.d0) ! upgraded? *(1.d0-psi**7.d0)
-          frict = frict + (cfbt/rebt**0.18)*psi**(1.d0/3.d0)
+          fw = cfbl/rebl*(1.d0-psi)**(1.d0/3.d0) ! upgraded? *(1.d0-psi**7.d0)
+          fw = fw + (cfbt/rebt**0.18)*psi**(1.d0/3.d0)
         else
           ! fully turbulent flow
-          frict = cfbt/re**0.18d0
+          fw = cfbt/re**0.18d0
         end if
       case('wire-bundle') ! wire-wrapped rod bundle
         ! Cheng-Todreas correlation from Todreas & Kazimi (1990)
@@ -479,14 +479,14 @@ contains
           cfbt = cfbt*p2d**(9.7d0)*h2d**(1.78d0-2.d0*p2d)
           if(psi<=0.d0) then
             ! fully laminar flow
-            frict = cfbl/re
+            fw = cfbl/re
           else if(psi<1.d0) then
             ! transition flow
-            frict = cfbl/re*(1.d0-psi)**(1.d0/3.d0) ! upgraded? *(1.d0-psi**7.d0)
-            frict = frict + (cfbt/re**0.18d0)*psi**(1.d0/3.d0)
+            fw = cfbl/re*(1.d0-psi)**(1.d0/3.d0) ! upgraded? *(1.d0-psi**7.d0)
+            fw = fw + (cfbt/re**0.18d0)*psi**(1.d0/3.d0)
           else
             ! fully turbulent flow
-            frict = cfbt/re**0.18d0
+            fw = cfbt/re**0.18d0
           end if
         else
           print*, 'warning, p2d or h2d input out of range, please check'
@@ -494,10 +494,30 @@ contains
         end if
       case default
         print*, 'no match for pipe geometry = ', geom
-        stop 'program stopped at frict_cal'
+        stop 'program stopped at fw_cal'
     end select
+  end subroutine fw_cal
 
-  end subroutine frict_cal
+! ----------------------------------------------------------------------
+! htc_w: a subroutine to calculate heat transfer coefficient between
+! fluid and solid wall 
+! input  - flow field information
+! output - heat transfer coefficient [W/m^2/K]
+! ----------------------------------------------------------------------
+  subroutine htc_w()
+    
+  end subroutine
+
+
+
+! ----------------------------------------------------------------------
+! qw_boil: a subroutine to calculate wall boiling heat flux
+! input  - flow field information
+! output - wall boiling heat flux [W/m^2]
+! ----------------------------------------------------------------------
+  subroutine qw_boil()
+
+  end subroutine
 
   
 end module corrsub_mod
