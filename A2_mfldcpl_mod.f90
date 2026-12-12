@@ -28,37 +28,50 @@ contains
   end subroutine mfldcpl_cal
 
 ! ----------------------------------------------------------------------
-! qflux_w_to_f: a subroutine that calculates conjugate wall-to-fluid
-! convective heat flux
+! qdot_flu_sld: a subroutine that controls the coupling calculation
+! procedure of conjugate fluid-solid heat transfer
 ! ----------------------------------------------------------------------
-  subroutine qflux_w_to_f()
+  subroutine qdot_flu_sld()
     !======= Declarations =========
     implicit none
     !======= Internals ============
 
+    ! qsos
     
-  end subroutine qflux_w_to_f
-  
-  ! ----------------------------------------------------------------------
-! qw_cal: a subroutine to calculate wall-to-fluid heat flux
-! input  - flow field information
-! output - wall heat flux [W/m^2], heat transfer mode
+  end subroutine qdot_flu_sld  
+
 ! ----------------------------------------------------------------------
-  subroutine qw_cal(mat_f, inp, qw, htcmod)
+! qdot_nkth: a subroutine that controls the coupling calculation 
+! procedure of nuclear-kinetics and thermal-hydraulics
+! ----------------------------------------------------------------------
+  subroutine qdot_nkth()
+    !======= Declarations =========
+    implicit none
+    !======= Internals ============
+
+  end subroutine qdot_nkth
+
+! ----------------------------------------------------------------------
+! qw_cal: a subroutine that judges wall-to-fluid heat transfer mode and 
+! calculates wall-to-fluid heat flux at 'coupling' thermal boundaries
+! input  - thermal boundary object
+! output - wall-to-fluid heat flux [W/m^2]
+! ----------------------------------------------------------------------
+  subroutine qw_cal(thbc, qw, htcmod)
     !======= Declarations =========
     implicit none
     !== input variables ==
-    character(len=20), intent(in) :: mat_f
-    real(c_double)   , intent(in) :: inp(:)
+    type(sldthbc), intent(in) :: thbc
     !== output variables ==
-    real(c_double), intent(out):: qw
-    integer(c_int), intent(out):: htcmod
+    real(c_double), intent(out) :: qw
+    integer(c_int), intent(out) :: htcmod
     !== local variables ==
-
+    real(c_double) :: re, pr, pf, tf, tw, dh, kf
     !======= Internals ============
 
 
   end subroutine qw_cal
   
-  
+
+
 end module mfldcpl_mod

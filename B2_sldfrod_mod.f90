@@ -2,18 +2,47 @@
 ! Programmer(s): Yutong. Chen @ CGN::CNPRI::SRD::HX
 ! ------------------------------------------------------------------
 ! 
-! This module defines type :: sldfrod (fuel rod)
+! This module defines type :: sldfrod (fuel rod), which consists of:
+! type :: fuel (fuel pellet)
+! type :: ggap (gas gap)
+! type :: clad (cladding)
 ! 
 ! ------------------------------------------------------------------
 module sldfrod_mod
   !======= Inclusions =========
   use corrsub_mod
-  use fuel_mod
-  use ggap_mod
-  use clad_mod
+
   !======= Declarations =========
   implicit none
+! ----------------------------------------------------------------------
+! fuel pellet
+! ----------------------------------------------------------------------
+  type :: fuel
 
+  contains
+  
+  end type fuel
+! ----------------------------------------------------------------------
+! gas gap
+! ----------------------------------------------------------------------
+  type :: ggap
+
+  contains
+
+  end type ggap
+
+! ----------------------------------------------------------------------
+! cladding
+! ----------------------------------------------------------------------
+  type :: clad
+
+  contains
+
+  end type clad
+
+! ----------------------------------------------------------------------
+! fuel rod: fuel + gas gap + cladding
+! ----------------------------------------------------------------------
   type :: sldfrod
     !=== Member Variables ===
     ! required input parameters ------------------------------------
@@ -35,6 +64,9 @@ module sldfrod_mod
     procedure :: calc_res_sldfrod
 
   end type sldfrod
+
+
+
 
 contains
   subroutine init_sldfrod(self)

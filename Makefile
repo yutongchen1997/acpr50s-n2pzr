@@ -33,8 +33,7 @@ FILES    = A0_acprpzr_fmod
 FILES_DEPENDENCIES = C2_globdat_mod \
                      C1_interpo_mod C1_readdat_mod \
                      C0_corrsub_mod \
-                     B3_fuel_mod B3_ggap_mod B3_clad_mod \
-                     B2_sldbndc_mod B2_sldhstr_mod B2_sldfrod_mod \
+                     B2_sldthbc_mod B2_sldhstr_mod B2_sldfrod_mod \
                      B2_flujunc_mod B2_flubndc_mod B2_flubrch_mod \
 					 B2_flupzrv_mod B2_flupipe_mod \
                      B1_slddomn_mod B1_fludomn_mod B1_ctlsgnl_mod \

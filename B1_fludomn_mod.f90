@@ -7,11 +7,12 @@
 ! ------------------------------------------------------------------
 module fludomn_mod
   !======= Inclusions =========
-  use flupzrv_mod
-  use flubrch_mod
-  use flujunc_mod
   use flubndc_mod
-
+  use flubrch_mod
+  use flupzrv_mod
+  use flupipe_mod
+  use flujunc_mod
+  
   !======= Declarations =========
   implicit none
 
@@ -23,10 +24,12 @@ module fludomn_mod
     type(flubndc), allocatable :: bndcs(:)
     ! array storing branch cell objects
     type(flubrch), allocatable :: brchs(:)
-    ! array storing junction objects
-    type(flujunc), allocatable :: juncs(:)
     ! array storing pressurizer vessel object
     type(flupzrv), allocatable :: pzrvs(:)
+    ! array storing pipe component objects
+    type(flupipe), allocatable :: pipes(:)
+    ! array storing junction objects
+    type(flujunc), allocatable :: juncs(:)
     ! array storing junction connection information
     character(len=20), allocatable:: f_ids(:), t_ids(:)
     character(len=20), allocatable:: f_typ(:), t_typ(:)

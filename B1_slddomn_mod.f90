@@ -8,7 +8,7 @@
 module slddomn_mod
   !======= Inclusions =========
   use sldhstr_mod
-  use sldbndc_mod
+  use sldthbc_mod
   
   !======= Declarations =========
   implicit none

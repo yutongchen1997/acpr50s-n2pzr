@@ -2,14 +2,23 @@
 ! Programmer(s): Yutong. Chen @ CGN::CNPRI::SRD::HX
 ! ------------------------------------------------------------------
 ! 
-! This module defines type :: sldbndc (solid thermal boundary).
+! This module defines type :: sldthbc (solid thermal boundary).
 ! 
 ! ------------------------------------------------------------------
-module sldbndc_mod
+module sldthbc_mod
   !======= Inclusions ===========
   use corrsub_mod
 
   !======= Declarations =========
   implicit none
+
+  type :: sldthbc
+
+  contains
+
+  end type sldthbc
+
+contains
+
   
-end module sldbndc_mod
+end module sldthbc_mod
