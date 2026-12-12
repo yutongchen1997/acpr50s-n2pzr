@@ -74,12 +74,12 @@ contains
   end subroutine matpro_s
 
 ! ----------------------------------------------------------------------
-! pgeos_n2g: a subroutine to calculate partial pressure of n2 gas with 
+! pgeos_n2g: a function to calculate partial pressure of n2 gas with 
 ! equation of state model 
 ! input  - eos type, gas density [kg/m^3], gas enthalpy [J/kg]
 ! output - gas pressure [Pa]
 ! ----------------------------------------------------------------------
-  subroutine pgeos_n2g(eosmod, rg, hg, pg)
+  function pgeos_n2g(eosmod, rg, hg) result(pg)
     !======= Declarations =========
     implicit none
     !== input variables ==
@@ -88,7 +88,7 @@ contains
     real(c_double), intent(in) :: rg, hg
     !== output variables ==
     ! gas partial pressure
-    real(c_double), intent(out) :: pg
+    real(c_double) :: pg
     !== local variables ==
     ! variables for Newton iterative algorithm
     real(c_double) :: d_rg, rg_1, rg_2, pg_1, pg_2
@@ -103,23 +103,23 @@ contains
         ! initial guess of pg by ideal-gas model
         pg_1 = rg*hg*(gam_n2-1.d0)/gam_n2 
         ! then calcualte n2g density with NIST table
-        call rgeos_n2g(eosmod, pg_1, hg, rg_1)
+        rg_1 = rgeos_n2g(eosmod, pg_1, hg)
         d_rg = rg-rg_1    ! difference between input and estimated density
         icount = 0
         do while(abs(d_rg)/rg>rtol)
           if(d_rg>0.d0) then
             ! the estimated pg is lower than true value
             pg_2 = pg_1+1.d0
-            call rgeos_n2g(eosmod, pg_2, hg, rg_2)
+            rg_2 = rgeos_n2g(eosmod, pg_2, hg)
             k_rp = rg_2-rg_1           ! the slope of pg vs. rg curve
           else
             ! the estimated pg is higher than true value
             pg_2 = pg_1-1.d0
-            call rgeos_n2g(eosmod, pg_2, hg, rg_2)
+            rg_2 = rgeos_n2g(eosmod, pg_2, hg)
             k_rp = rg_1-rg_2           ! the slope of pg vs. rg curve
           end if 
           pg_1 = pg_1 + d_rg/k_rp    ! correction of pg_1
-          call rgeos_n2g(eosmod, pg_1, hg, rg_1)
+          rg_1 = rgeos_n2g(eosmod, pg_1, hg)
           d_rg = rg-rg_1
           ! max iterations limiter
           icount = icount+1
@@ -133,15 +133,15 @@ contains
         print*, 'no match for eos model = ', eosmod
         stop 'program stopped at pgeos_n2g'
     end select
-  end subroutine pgeos_n2g
+  end function pgeos_n2g
 
 ! ----------------------------------------------------------------------
-! pfeos_h2o: a subroutine to calculate water fluid pressure with IAPWS
+! pfeos_h2o: a function to calculate water fluid pressure with IAPWS
 ! equation of state model 
 ! input  - water density [kg/m^3], water enthalpy [J/kg]
 ! output - water pressure [Pa]
 ! ----------------------------------------------------------------------
-  subroutine pfeos_h2o(rf, hf, pf)
+  function pfeos_h2o(rf, hf) result(pf)
     !======= Declarations =========
     implicit none
     !== input variables ==
@@ -149,7 +149,7 @@ contains
     real(c_double), intent(in) :: rf, hf
     !== output variables ==
     ! water fluid pressure
-    real(c_double), intent(out) :: pf
+    real(c_double) :: pf
     !== local variables ==
     ! variables for Newton iterative algorithm
     real(c_double) :: d_rf, rf_1, rf_2, pf_1, pf_2
@@ -167,23 +167,23 @@ contains
       call interp1d(sat_h2o(11,:),p_h2o(:),hf,pf_1)
     end if
     ! then calculate h2o density with IAPWS: IF97 table
-    call rfeos_h2o(pf_1, hf, rf_1)
+    rf_1 = rfeos_h2o(pf_1, hf)
     d_rf = rf-rf_1  ! absolute error
     icount = 0
     do while(abs(d_rf)/rf>rtol*0.01)
       if(d_rf>0.d0) then
         ! the estimated density is lower than true value
         pf_2 = pf_1 + 1.d0
-        call rfeos_h2o(pf_2, hf, rf_2)
+        rf_2 = rfeos_h2o(pf_2, hf)
         k_rp = rf_2 - rf_1
       else
         ! the estimated density is higher than true value
         pf_2 = pf_1 - 1.d0
-        call rfeos_h2o(pf_2, hf, rf_2)
+        rf_2 = rfeos_h2o(pf_2, hf)
         k_rp = rf_1 - rf_2
       end if
       pf_1 = pf_1 + d_rf/k_rp    ! correction of pf_1
-      call rfeos_h2o(pf_1, hf, rf_1)
+      rf_1 = rfeos_h2o(pf_1, hf)
       d_rf = rf-rf_1
       ! max iterations limiter
       icount = icount+1
@@ -195,15 +195,15 @@ contains
     end do
     pf = pf_1
 
-  end subroutine pfeos_h2o
+  end function pfeos_h2o
 
 ! ----------------------------------------------------------------------
-! tgeos_n2g: a subroutine to calculate n2 gas temperature with 
+! tgeos_n2g: a function to calculate n2 gas temperature with 
 ! equation of state model 
 ! input  - eos type, gas pressure [Pa], gas enthalpy [J/kg]
 ! output - gas temperature [K]
 ! ----------------------------------------------------------------------
-  subroutine tgeos_n2g(eosmod, pg, hg, tg)
+  function tgeos_n2g(eosmod, pg, hg) result(tg)
     !======= Declarations =========
     implicit none
     !== input variables ==
@@ -212,7 +212,7 @@ contains
     real(c_double), intent(in) :: pg, hg
     !== output variables ==
     ! gas temperature
-    real(c_double), intent(out) :: tg
+    real(c_double) :: tg
  
     !======= Internals ============
     select case (eosmod)
@@ -224,15 +224,15 @@ contains
         print*, 'no match for eos model = ', eosmod
         stop 'program stopped at tgeos_n2g'
     end select
-  end subroutine tgeos_n2g
+  end function tgeos_n2g
 
 ! ----------------------------------------------------------------------
-! tfeos_h2o: a subroutine to calculate temperature of h2o with 
+! tfeos_h2o: a function to calculate temperature of h2o with 
 ! equation of state model 
 ! input  - gas pressure [Pa], water enthalpy [J/kg]
 ! output - water temperature [K]
 ! ----------------------------------------------------------------------
-  subroutine tfeos_h2o(pf, hf, tf)
+  function tfeos_h2o(pf, hf) result(tf)
     !======= Declarations =========
     implicit none
     !== input variables ==
@@ -240,18 +240,18 @@ contains
     real(c_double), intent(in) :: pf, hf
     !== output variables ==
     ! water temperature 
-    real(c_double), intent(out) :: tf
+    real(c_double) :: tf
     !======= Internals ============
     call interp2d(p_h2o,h_h2o,tpf_h2o(6,:,:),pf,hf,tf)   !column 6 - temperature
-  end subroutine tfeos_h2o
+  end function tfeos_h2o
 
 ! ----------------------------------------------------------------------
-! rgeos_n2g: a subroutine to calculate density of n2g with 
+! rgeos_n2g: a function to calculate density of n2g with 
 ! equation of state model 
 ! input  - eos type, gas pressure [Pa], gas enthalpy [J/kg]
 ! output - gas density [kg/m^3]
 ! ----------------------------------------------------------------------
-  subroutine rgeos_n2g(eosmod, pg, hg, rg)
+  function rgeos_n2g(eosmod, pg, hg) result(rg)
     !======= Declarations =========
     implicit none
     !== input variables ==
@@ -260,7 +260,7 @@ contains
     real(c_double), intent(in) :: pg, hg
     !== output variables ==
     ! gas density
-    real(c_double), intent(out) :: rg
+    real(c_double) :: rg
     !======= Internals ============
     select case (eosmod)
       case('igas')    ! use ideal gas eos model
@@ -271,15 +271,15 @@ contains
         print*, 'no match for eos model = ', eosmod
         stop 'program stopped at rgeos_n2g'
     end select
-  end subroutine rgeos_n2g
+  end function rgeos_n2g
 
 ! ----------------------------------------------------------------------
-! rfeos_h2o: a subroutine to calculate density of h2o with 
+! rfeos_h2o: a function to calculate density of h2o with 
 ! equation of state model 
 ! input  - water pressure [Pa], water enthalpy [J/kg]
 ! output - water density [kg/m^3]
 ! ----------------------------------------------------------------------
-  subroutine rfeos_h2o(pf, hf, rf)
+  function rfeos_h2o(pf, hf) result(rf)
     !======= Declarations =========
     implicit none
     !== input variables ==
@@ -287,18 +287,18 @@ contains
     real(c_double), intent(in) :: pf, hf
     !== output variables ==
     ! water density 
-    real(c_double), intent(out) :: rf
+    real(c_double) :: rf
     !======= Internals ============
     call interp2d(p_h2o,h_h2o,tpf_h2o(1,:,:),pf,hf,rf)   !column 1 - density
-  end subroutine rfeos_h2o
+  end function rfeos_h2o
 
 ! ----------------------------------------------------------------------
-! hgeos_n2g: a subroutine to calculate enthalpy of n2 gas based on 
+! hgeos_n2g: a function to calculate enthalpy of n2 gas based on 
 ! equation of state model 
 ! input  - gas pressure [Pa], temperature [K]
 ! output - gas enthalpy [J/kg]
 ! ----------------------------------------------------------------------
-  subroutine hgeos_n2g(eosmod, pg, tg, hg)
+  function hgeos_n2g(eosmod, pg, tg) result(hg)
     !======= Declarations =========
     implicit none
     !== input variables ==
@@ -307,7 +307,7 @@ contains
     real(c_double), intent(in) :: pg, tg
     !== output variables ==
     ! gas enthalpy
-    real(c_double), intent(out) :: hg
+    real(c_double) :: hg
     !== local variables ==
     ! variables for Newton iterative algorithm
     real(c_double) :: d_tg, tg_1, tg_2, hg_1, hg_2
@@ -351,15 +351,15 @@ contains
         print*, 'no match for eos model = ', eosmod
         stop 'program stopped at hgeos_n2g'
     end select
-  end subroutine hgeos_n2g
+  end function hgeos_n2g
 
 ! ----------------------------------------------------------------------
-! hfeos_h2o: a subroutine to calculate enthalpy of h2o liquid based on 
+! hfeos_h2o: a function to calculate enthalpy of h2o liquid based on 
 ! equation of state model 
 ! input  - h2o pressure [Pa], h2o temperature [K]
 ! output - h2o enthalpy [J/kg]
 ! ----------------------------------------------------------------------
-  subroutine hfeos_h2o(pf, tf, hf)
+  function hfeos_h2o(pf, tf) result(hf)
     !======= Declarations =========
     implicit none
     !== input variables ==
@@ -367,7 +367,7 @@ contains
     real(c_double), intent(in) :: pf, tf
     !== output variables ==
     ! h2o enthalpy
-    real(c_double), intent(out) :: hf
+    real(c_double) :: hf
     !== local variables ==
     ! variables for Newton iterative algorithm
     real(c_double) :: d_tf, tf_1, tf_2, hf_1, hf_2
@@ -403,21 +403,21 @@ contains
       end if 
     end do 
     hf = hf_1
-  end subroutine hfeos_h2o
+  end function hfeos_h2o
 
 ! ----------------------------------------------------------------------
-! fw_cal: a subroutine to calculate friction factor of pipe flow 
+! fw_cal: a function to calculate friction factor of pipe flow 
 ! input  - pipe geometry, input array
 ! output - friction factor [-] (Darcy) 
 ! ----------------------------------------------------------------------
-  subroutine fw_cal(geom, inp, fw)
+  function fw_cal(geom, inp) result(fw)
     !======= Declarations =========
     implicit none
     !== input variables ==
     character(len=20), intent(in) :: geom
     real(c_double)   , intent(in) :: inp(:)
     !== output variables ==
-    real(c_double), intent(out) :: fw
+    real(c_double) :: fw
     !== local variables ==
     real(c_double) :: re, e2d, p2d, h2d
     real(c_double) :: a, b
@@ -496,22 +496,22 @@ contains
         print*, 'no match for pipe geometry = ', geom
         stop 'program stopped at fw_cal'
     end select
-  end subroutine fw_cal
+  end function fw_cal
 
 ! ----------------------------------------------------------------------
-! hw_cal: a subroutine to calculate single-phase heat transfer 
+! hw_cal: a function to calculate single-phase heat transfer 
 ! coefficient between fluid and solid wall surface
 ! input  - flow field information
 ! output - heat transfer coefficient [W/m^2/K]
 ! ----------------------------------------------------------------------
-  subroutine hw_cal(mat_f, inp, hw)
+  function hw_cal(mat_f, inp) result(hw)
     !======= Declarations =========
     implicit none
     !== input variables ==
     character(len=20), intent(in) :: mat_f
     real(c_double)   , intent(in) :: inp(:)
     !== output variables ==
-    real(c_double)   , intent(out):: hw
+    real(c_double) :: hw
     !== local variables ==
     real(c_double) :: re, pr, kf, dh
     real(c_double) :: pe, nu
@@ -534,28 +534,6 @@ contains
         print*, 'no match for fluid material = ', mat_f
         stop 'program stopped at hw_cal'
     end select
-  end subroutine hw_cal
-
-! ----------------------------------------------------------------------
-! qw_cal: a subroutine to calculate wall-to-fluid heat flux
-! input  - flow field information
-! output - wall heat flux [W/m^2], heat transfer mode
-! ----------------------------------------------------------------------
-  subroutine qw_cal(mat_f, inp, qw, htcmod)
-    !======= Declarations =========
-    implicit none 
-    !== input variables ==
-    character(len=20), intent(in) :: mat_f
-    real(c_double)   , intent(in) :: inp(:)
-    !== output variables ==
-    real(c_double), intent(out):: qw
-    integer(c_int), intent(out):: htcmod
-    !== local variables ==
-
-    !======= Internals ============
-
-
-  end subroutine qw_cal
-
+  end function hw_cal
   
 end module corrsub_mod

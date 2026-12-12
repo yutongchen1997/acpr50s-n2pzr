@@ -95,16 +95,16 @@ contains
     ! calculate cross-sectional area
     self%csa_z = pi*self%dia_i**2.d0/4.d0
     ! calculate total volume, initial liquid and gas volume
-    call calc_liq_vol(self)
+    call self%calc_liq_vol()
     self%v_g = self%vol_t-self%v_l
     ! calcualte initial liquid and gas specific enthalpy [J/kg]
-    call hgeos_n2g(eosopt, self%p_g, self%t_g, s_hg0)
-    call hfeos_h2o(self%p_g, self%t_l, s_hl0)        
+    s_hg0 = hgeos_n2g(eosopt, self%p_g, self%t_g)
+    s_hl0 = hfeos_h2o(self%p_g, self%t_l)        
     self%s_hg= s_hg0
     self%s_hl= s_hl0 
     ! calculate initial liquid and gas density [kg/m^3]
-    call rgeos_n2g(eosopt, self%p_g, s_hg0, rg0)
-    call rfeos_h2o(self%p_g, s_hl0, rl0)
+    rg0 = rgeos_n2g(eosopt, self%p_g, s_hg0)
+    rl0 = rfeos_h2o(self%p_g, s_hl0)
     self%r_g = rg0
     self%r_l = rl0
     ! calculate initial liquid and gas mass [kg]
@@ -196,14 +196,14 @@ contains
     res(3) = self%dhldt-self%wlhl_in+self%wlhl_ex+self%qlg_i-self%v_l*self%dpdt  ! liq energy
     res(4) = self%dhgdt-self%wghg_in+self%wghg_ex-self%qlg_i-self%v_g*self%dpdt  ! gas energy
     ! eos equations
-    call pgeos_n2g(eosopt, self%r_g, self%s_hg, pgeos)
-    call tfeos_h2o(self%p_g, self%s_hl, tleos)
-    call tgeos_n2g(eosopt, self%p_g, self%s_hg, tgeos)
+    pgeos = pgeos_n2g(eosopt, self%r_g, self%s_hg)
+    tleos = tfeos_h2o(self%p_g, self%s_hl)
+    tgeos = tgeos_n2g(eosopt, self%p_g, self%s_hg)
     res(5) = self%p_g-pgeos ! gas pressure
     res(6) = self%t_l-tleos ! liq temperature
     res(7) = self%t_g-tgeos ! gas temperature
     ! volume equations
-    call rfeos_h2o(self%p_g, self%s_hl, rleos)
+    rleos = rfeos_h2o(self%p_g, self%s_hl)
     res(8) = self%v_l-self%m_l/rleos       ! liq volume
     res(9) = self%v_l+self%v_g-self%vol_t  ! total volume
     ! 

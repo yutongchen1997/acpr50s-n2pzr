@@ -73,9 +73,9 @@ contains
     ! calculate initial fluid specific enthalpy [J/kg]
     select case (self%mat)
       case('h2o')
-        call hfeos_h2o(self%p_f,self%t_f,s_hf0)
+        s_hf0 = hfeos_h2o(self%p_f,self%t_f)
       case('n2g')
-        call hgeos_n2g(eosopt,self%p_f,self%t_f,s_hf0)
+        s_hf0 = hgeos_n2g(eosopt,self%p_f,self%t_f)
       case default
         print*, 'no match for fluid material = ', mat
         stop 'program stopped at init_flubrch'
@@ -83,9 +83,9 @@ contains
     ! calculate initial fluid density [kg/m^3]
     select case (self%mat)
       case('h2o')
-        call rfeos_h2o(self%p_f, s_hf0, rf0)
+        rf0 = rfeos_h2o(self%p_f, s_hf0)
       case('n2g')
-        call rgeos_n2g(eosopt, self%p_f, s_hf0, rf0)
+        rf0 = rgeos_n2g(eosopt, self%p_f, s_hf0)
       case default
         print*, 'no match for fluid material = ', mat
         stop 'program stopped at init_flubrch'
@@ -118,11 +118,11 @@ contains
     ! eos equations
     select case (self%mat)
       case('h2o')
-        call tfeos_h2o(self%p_f, self%s_hf, tfeos)
-        call pfeos_h2o(self%r_f, self%s_hf, pfeos)
+        tfeos = tfeos_h2o(self%p_f, self%s_hf)
+        pfeos = pfeos_h2o(self%r_f, self%s_hf)
       case('n2g')
-        call tgeos_n2g(eosopt, self%p_f, self%s_hf, tfeos)
-        call pgeos_n2g(eosopt, self%r_f, self%s_hf, pfeos)
+        tfeos = tgeos_n2g(eosopt, self%p_f, self%s_hf)
+        pfeos = pgeos_n2g(eosopt, self%r_f, self%s_hf)
       case default
         print*, 'under development 2026/11/08-1101'
       end select
